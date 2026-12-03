@@ -7,8 +7,29 @@
       linode.cloud.region_list: {}
       register: all_regions
 
+    #- set_fact:
+    #    region: '{{ ( all_regions.regions | selectattr("site_type", "equalto", "core") | list)[0].id }}'
+
+    - name: Get regions availability
+      linode.cloud.api_request:
+        path: "/regions/availability?page_size=500"
+        method: GET
+      register: regions_avail
+
     - set_fact:
-        region: '{{ ( all_regions.regions | selectattr("site_type", "equalto", "core") | list)[0].id }}'
+        available_for_g6: >-
+          {{ regions_avail.body.data
+             | selectattr("plan", "equalto", "g6-standard-1")
+             | selectattr("available", "equalto", true)
+             | map(attribute="region") | list }}
+
+    - set_fact:
+        region: >-
+          {{ ( all_regions.regions
+               | selectattr("site_type", "equalto", "core")
+               | selectattr("status", "equalto", "ok")
+               | selectattr("id", "in", available_for_g6)
+               | list)[0].id }}
 
     - name: Create a Linode Instance
       linode.cloud.instance:
