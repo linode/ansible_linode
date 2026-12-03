@@ -14,9 +14,15 @@ To allocate a new reserved IP, provide region, type, and set reserved=true.
 
 To promote an existing IP to reserved, provide the address and set reserved=true.
 
-To delete an IPv4 address assigned to an instance, provide the address and set state=absent.
+To delete an IPv4 address assigned to an instance, provide the address 
 
-The API cannot delete an instance's last public IPv4 address, an address with active VPC 1:1 NAT, or an address assigned to a Linode interface. Resource locks may also prevent deletion.
+and set state=absent.
+
+The API cannot delete an instance's last public IPv4 address, 
+
+an address with active VPC 1:1 NAT, 
+
+or an address assigned to a Linode interface. Resource locks may also prevent deletion.
 
 For an unassigned reserved IP, use linode.cloud.reserved_ip to delete the reservation.
 
