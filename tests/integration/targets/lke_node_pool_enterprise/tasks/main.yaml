@@ -66,19 +66,9 @@
           - new_pool.node_pool.k8s_version == kube_version
           - new_pool.node_pool.update_strategy == 'rolling_update'
 
-    - name: Ensure firewall exists
-      linode.cloud.firewall:
-        label: "update-firewall-{{ r }}"
-        state: present
-        rules:
-          inbound_policy: ACCEPT
-          outbound_policy: ACCEPT
-      register: update_firewall
-
     - name: Update the enterprise node pool
       linode.cloud.lke_node_pool:
         cluster_id: '{{ create_enterprise_cluster.cluster.id }}'
-        firewall_id: '{{ update_firewall.firewall.id }}'
         tags: [ 'my-pool' ]
         type: g6-standard-1
         count: 2
@@ -91,12 +81,13 @@
       assert:
         that:
           - updated_pool.node_pool.count == 2
-          - updated_pool.node_pool.firewall_id == update_firewall.firewall.id
+          - updated_pool.node_pool.firewall_id == firewall_id
           - updated_pool.node_pool.type == 'g6-standard-1'
           - updated_pool.node_pool.nodes[0].status == 'ready'
           - updated_pool.node_pool.nodes[1].status == 'ready'
           - updated_pool.node_pool.k8s_version == kube_version
           - updated_pool.node_pool.update_strategy == 'on_recycle'
+          - updated_pool.node_pool.tags | length == 1
 
   always:
     - ignore_errors: yes
