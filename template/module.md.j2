@@ -13,9 +13,13 @@
 - [Return Values](#return-values)
 
 ## Minimum Required Fields
+{% if module.startswith('metadata_') %}
+No Linode account API token is required. Run the module on the Linode whose metadata you need to retrieve.
+{% else %}
 | Field       | Type  | Required     | Description                                                                                                                                                                                                              |
 |-------------|-------|--------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `api_token` | `str` | **Required** | The Linode account personal access token. It is necessary to run the module. <br/>It can be exposed by the environment variable `LINODE_API_TOKEN` instead. <br/>See details in [Usage](https://github.com/linode/ansible_linode?tab=readme-ov-file#usage). |
+{% endif %}
 
 ## Examples
 
@@ -100,7 +104,7 @@
         {% endfor %}
     {% endif %}
     {% if spec.docs_url %}
-    - See the [Linode API response documentation]({{spec.docs_url}}) for a list of returned fields
+    - See the [{% if module.startswith('metadata_') %}Linode Metadata service{% else %}Linode API{% endif %} response documentation]({{spec.docs_url}}) for a list of returned fields
     {% endif %}
 
 

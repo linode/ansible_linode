@@ -76,6 +76,16 @@ Once the Linode Ansible collection is installed, it can be referenced by its [Fu
 In order to use this collection, the `LINODE_API_TOKEN` environment variable must be set to a valid Linode API v4 token. 
 Alternatively, you can pass your Linode API v4 token into the `api_token` option for each Linode module you reference.
 
+The `linode.cloud.metadata_*_info` modules are different: they query the Linode
+Metadata service from inside a managed Linode and do not require a Linode API
+token. Run them on the Linode whose metadata you need; delegating the task to
+the controller queries the controller's environment instead. They require a
+`linode-metadata` client with expanded instance and network fields and
+maintenance-event support on the managed host; version 0.4.0 does not provide
+all of these features. The current development version of that client requires
+Python 3.11 or later. User data can contain sensitive values, so use Ansible's
+`no_log: true` when appropriate.
+
 The `LINODE_UA_PREFIX` environment variable or the `ua_prefix` module option can be used to specify a custom User-Agent prefix.
 
 The `LINODE_API_URL` environment variable pr the `api_url` module option can be used to specify a custom API base url.
