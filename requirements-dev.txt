@@ -11,5 +11,5 @@ isort>=9.0.2
 autoflake>=2.4.0
 pytest>=9.2.0
 pytest-forked>=1.7.5
-pytest-xdist>=3.8.0
+pytest-xdist>=3.9.0
 types-requests==2.31.0.1
