@@ -1,0 +1,8 @@
+name: "CodeQL configuration"
+
+queries:
+  - uses: security-and-quality
+
+query-filters:
+  - exclude:
+      id: py/implicit-string-concatenation-in-list

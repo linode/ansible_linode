@@ -25,7 +25,7 @@ from ansible_specdoc.objects import (
 
 SPECDOC_META = SpecDocMeta(
     description=[
-        "Manage the list of account users exempt from multi-factor",
+        "Manage the list of account users exempt from multi-factor "
         "authentication (MFA) enforcement.",
         "This module does not change the account-wide enforcement policy.",
     ],
@@ -38,7 +38,7 @@ SPECDOC_META = SpecDocMeta(
             required=True,
             description=[
                 "The complete list of usernames to exempt from MFA enforcement.",
-                "Users not listed lose their exemption. An empty list clears",
+                "Users not listed lose their exemption. An empty list clears "
                 "all exemptions. List order does not matter.",
             ],
         ),
