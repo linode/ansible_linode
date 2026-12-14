@@ -58,9 +58,9 @@ SPEC = {
     "tfa_enforced": SpecField(
         type=FieldType.bool,
         description=[
-            "Whether the account requires multi-factor authentication (MFA) "
+            "Whether the account requires multi-factor authentication (MFA)",
             "for users who are not exempt.",
-            "Changing this setting does not modify user exemptions. "
+            "Changing this setting does not modify user exemptions.",
             "Use linode.cloud.tfa_optional_users to manage them.",
             "If omitted, the account policy is unchanged.",
         ],
