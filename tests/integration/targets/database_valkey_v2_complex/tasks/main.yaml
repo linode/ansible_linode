@@ -74,7 +74,7 @@
           - db_create.database.allow_list[0] == '0.0.0.0/0'
           - db_create.database.cluster_size == 1
           - db_create.database.engine == 'valkey'
-          - (db_create.database.version | split('.'))[0] == engine_version
+          - db_create.database.version == engine_version or db_create.database.version.startswith(engine_version ~ '.')
           - db_create.database.region == target_region
           - db_create.database.type == '{{ database_type }}'
           - db_create.database.updates.duration == 4
@@ -107,7 +107,7 @@
           - db_update.database.allow_list[0] == '10.0.0.3/32'
           - db_update.database.cluster_size == 1
           - db_update.database.engine == 'valkey'
-          - (db_update.database.version | split('.'))[0] == engine_version
+          - db_update.database.version == engine_version or db_update.database.version.startswith(engine_version ~ '.')
           - db_update.database.region == target_region
           - db_update.database.type == '{{ database_type }}'
           - db_update.database.updates.duration == 4
@@ -141,7 +141,7 @@
           - db_resize.database.allow_list[0] == '10.0.0.3/32'
           - db_resize.database.cluster_size == 3
           - db_resize.database.engine == 'valkey'
-          - (db_resize.database.version | split('.'))[0] == engine_version
+          - db_resize.database.version == engine_version or db_resize.database.version.startswith(engine_version ~ '.')
           - db_resize.database.region == target_region
           - db_resize.database.type == resize_database_type
           - db_resize.database.updates.duration == 4

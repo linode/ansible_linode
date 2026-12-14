@@ -36,7 +36,6 @@ try:
         PostgreSQLDatabase,
         SSHKey,
         StackScript,
-        ValkeyDatabase,
         VPCSubnet,
     )
     from linode_api4.polling import TimeoutContext
@@ -45,6 +44,12 @@ try:
 except ImportError:
     HAS_LINODE = False
     HAS_LINODE_EXC = traceback.format_exc()
+
+try:
+    from linode_api4 import ValkeyDatabase
+except ImportError:
+    # Valkey is only available in newer linode_api4 releases
+    ValkeyDatabase = None
 
 COLLECTION_USER_AGENT = (
     "ansible_linode (https://github.com/linode/ansible_linode) "
@@ -91,7 +96,6 @@ RESOURCE_NAMES = (
         PostgreSQLDatabase: "PostgreSQL database",
         SSHKey: "SSH key",
         StackScript: "stackscript",
-        ValkeyDatabase: "Valkey database",
         IPAddress: "IP address",
         VPC: "VPC",
         VPCSubnet: "VPC Subnet",
@@ -99,6 +103,9 @@ RESOURCE_NAMES = (
     if HAS_LINODE
     else {}
 )
+
+if ValkeyDatabase is not None:
+    RESOURCE_NAMES[ValkeyDatabase] = "Valkey database"
 
 MAX_RETRIES = 5
 RETRY_INTERVAL_SECONDS = float(4)

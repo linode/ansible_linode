@@ -369,10 +369,12 @@ class Module(LinodeModuleBase):
             if len(engine_components) < 2:
                 raise ValueError(f"Invalid engine: {engine}")
 
-            major_version = engine_components[1].split(".")[0]
+            requested_version = engine_components[1]
+            requested_parts = requested_version.split(".")
+            current_parts = database.version.split(".")
 
-            if database.version.split(".")[0] != major_version:
-                params["version"] = major_version
+            if current_parts[: len(requested_parts)] != requested_parts:
+                params["version"] = requested_version
 
         # The `updates` field is returned with an additional `pending` key that isn't
         # defined by the user, so we need to inject the actual value here.
@@ -478,10 +480,16 @@ class Module(LinodeModuleBase):
         self.register_action(f"Deleted Valkey database {database.id}")
 
     def _handle_suspend(self, database: ValkeyDatabase) -> None:
+        if database.status == "suspended":
+            return
+
         database.suspend()
         self.register_action(f"Suspended Valkey database {database.id}")
 
     def _handle_resume(self, database: ValkeyDatabase) -> None:
+        if database.status != "suspended":
+            return
+
         database.resume()
         self.register_action(f"Resumed Valkey database {database.id}")
 

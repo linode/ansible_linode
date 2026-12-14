@@ -116,7 +116,9 @@ class Module(LinodeModuleBase):
 
             return resp[0]
         except IndexError:
-            return None
+            return self.fail(
+                msg="no database found with label {0}".format(label)
+            )
         except Exception as exception:
             return self.fail(
                 msg="failed to get database {0}: {1}".format(label, exception)
