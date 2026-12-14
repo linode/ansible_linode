@@ -3,12 +3,8 @@
     - set_fact:
         r: "{{ 1000000000 | random }}"
 
-    - name: List regions
-      linode.cloud.region_list:
-      register: all_regions
-
     - set_fact:
-        target_region: '{{ (all_regions.regions | selectattr("capabilities", "search", "Databases") | selectattr("capabilities", "search", "VPCs") | list)[0]["id"] }}'
+        target_region: us-ord
 
     - name: Get an available Valkey engine
       linode.cloud.database_engine_list:
@@ -49,7 +45,7 @@
       register: database_types
 
     - set_fact:
-        valkey_database_types: '{{ database_types.body.data | selectattr("engines.valkey", "defined") | sort(attribute="engines.valkey.disk") | list }}'
+        valkey_database_types: '{{ database_types.body.data | selectattr("engines.valkey", "defined") | sort(attribute="disk") | list }}'
 
     - name: Assert a Valkey-capable database type is available
       assert:
