@@ -3,10 +3,33 @@
     - set_fact:
         r: "{{ 1000000000 | random }}"
 
+    - name: List all regions
+      linode.cloud.region_list: {}
+      register: all_regions
+
+    - name: Find operational core regions supporting NodeBalancers
+      set_fact:
+        nodebalancer_regions: >-
+          {{ all_regions.regions
+             | selectattr("site_type", "equalto", "core")
+             | selectattr("status", "equalto", "ok")
+             | selectattr("capabilities", "contains", "NodeBalancers")
+             | list }}
+
+    - name: Assert a NodeBalancer-capable region is available
+      assert:
+        that:
+          - nodebalancer_regions | length > 0
+        fail_msg: "No operational core region supports NodeBalancers."
+
+    - name: Select a NodeBalancer region
+      set_fact:
+        region: '{{ nodebalancer_regions[0].id }}'
+
     - name: create empty nodebalancer
       linode.cloud.nodebalancer:
         label: 'ansible-test-empty-{{ r }}'
-        region: us-ord
+        region: '{{ region }}'
         state: present
         firewall_id: '{{ firewall_id }}'
       register: create_empty_nodebalancer
@@ -16,11 +39,13 @@
         that:
           - create_empty_nodebalancer.changed
           - create_empty_nodebalancer.configs|length == 0
+          - create_empty_nodebalancer.node_balancer.lke_cluster is defined
+          - create_empty_nodebalancer.node_balancer.lke_cluster is none
 
     - name: update empty nodebalancer
       linode.cloud.nodebalancer:
         label: '{{ create_empty_nodebalancer.node_balancer.label }}'
-        region: us-ord
+        region: '{{ region }}'
         client_conn_throttle: 6
         state: present
       register: update_empty_nodebalancer
@@ -30,17 +55,33 @@
         that:
           - update_empty_nodebalancer.changed
           - update_empty_nodebalancer.node_balancer.client_conn_throttle == 6
+          - update_empty_nodebalancer.node_balancer.lke_cluster is defined
+          - update_empty_nodebalancer.node_balancer.lke_cluster is none
 
-    - name: Assert empty NodeBalancer is created
+    - name: Get empty NodeBalancer info by ID
+      linode.cloud.nodebalancer_info:
+        id: '{{ create_empty_nodebalancer.node_balancer.id }}'
+      register: empty_nodebalancer_info_id
+
+    - name: Get empty NodeBalancer info by label
+      linode.cloud.nodebalancer_info:
+        label: '{{ create_empty_nodebalancer.node_balancer.label }}'
+      register: empty_nodebalancer_info_label
+
+    - name: Assert NodeBalancer info has no LKE cluster
       assert:
         that:
-          - create_empty_nodebalancer.changed
-          - create_empty_nodebalancer.configs|length == 0
+          - empty_nodebalancer_info_id.node_balancer.id == create_empty_nodebalancer.node_balancer.id
+          - empty_nodebalancer_info_id.node_balancer.lke_cluster is defined
+          - empty_nodebalancer_info_id.node_balancer.lke_cluster is none
+          - empty_nodebalancer_info_label.node_balancer.id == create_empty_nodebalancer.node_balancer.id
+          - empty_nodebalancer_info_label.node_balancer.lke_cluster is defined
+          - empty_nodebalancer_info_label.node_balancer.lke_cluster is none
 
     - name: Add NodeBalancer config
       linode.cloud.nodebalancer:
         label: '{{ create_empty_nodebalancer.node_balancer.label }}'
-        region: us-ord
+        region: '{{ region }}'
         client_conn_throttle: 6
         state: present
         configs:
@@ -58,7 +99,7 @@
     - name: Update NodeBalancer config
       linode.cloud.nodebalancer:
         label: '{{ create_empty_nodebalancer.node_balancer.label }}'
-        region: us-ord
+        region: '{{ region }}'
         client_conn_throttle: 6
         state: present
         configs:
@@ -79,7 +120,7 @@
     - name: Recreate NodeBalancer config
       linode.cloud.nodebalancer:
         label: '{{ create_empty_nodebalancer.node_balancer.label }}'
-        region: us-ord
+        region: '{{ region }}'
         client_conn_throttle: 6
         state: present
         configs:
@@ -117,4 +158,3 @@
     LINODE_API_URL: '{{ api_url }}'
     LINODE_API_VERSION: '{{ api_version }}'
     LINODE_CA: '{{ ca_file or "" }}'
-

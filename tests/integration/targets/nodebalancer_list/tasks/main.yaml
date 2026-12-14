@@ -3,10 +3,33 @@
     - set_fact:
         r: "{{ 1000000000 | random }}"
 
+    - name: List all regions
+      linode.cloud.region_list: {}
+      register: all_regions
+
+    - name: Find operational core regions supporting NodeBalancers
+      set_fact:
+        nodebalancer_regions: >-
+          {{ all_regions.regions
+             | selectattr("site_type", "equalto", "core")
+             | selectattr("status", "equalto", "ok")
+             | selectattr("capabilities", "contains", "NodeBalancers")
+             | list }}
+
+    - name: Assert a NodeBalancer-capable region is available
+      assert:
+        that:
+          - nodebalancer_regions | length > 0
+        fail_msg: "No operational core region supports NodeBalancers."
+
+    - name: Select a NodeBalancer region
+      set_fact:
+        region: '{{ nodebalancer_regions[0].id }}'
+
     - name: create empty nodebalancer
       linode.cloud.nodebalancer:
         label: 'ansible-test-empty-{{ r }}'
-        region: us-ord
+        region: '{{ region }}'
         state: present
         firewall_id: '{{ firewall_id }}'
       register: create
@@ -26,20 +49,31 @@
         that:
           - no_filter.nodebalancers | length >= 1
 
+    - name: Find the created NodeBalancer in the list
+      set_fact:
+        created_nodebalancers: '{{ no_filter.nodebalancers | selectattr("id", "equalto", create.node_balancer.id) | list }}'
+
+    - name: Assert the listed NodeBalancer has no LKE cluster
+      assert:
+        that:
+          - created_nodebalancers | length == 1
+          - created_nodebalancers[0].lke_cluster is defined
+          - created_nodebalancers[0].lke_cluster is none
+
     - name: List nodebalancers with filter on region
       linode.cloud.nodebalancer_list:
         order_by: created
         order: desc
         filters:
           - name: region
-            values: us-ord
+            values: '{{ region }}'
       register: filter
 
     - name: Assert nodebalancer_list with filter on region
       assert:
         that:
           - filter.nodebalancers | length >= 1
-          - filter.nodebalancers[0].region == 'us-ord'
+          - filter.nodebalancers[0].region == region
 
   always:
     - ignore_errors: yes
