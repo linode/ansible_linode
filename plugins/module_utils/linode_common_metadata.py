@@ -281,5 +281,5 @@ class MetadataInfoModule:
             ansible_module.fail_json(
                 msg=f"Failed to parse {self.display_name} response."
             )
-
-        ansible_module.exit_json(**result)
+        else:
+            ansible_module.exit_json(**result)
