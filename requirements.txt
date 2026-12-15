@@ -1,3 +1,4 @@
 linode_api4>=5.49.0
+linode-metadata>=0.5.0; python_version >= "3.11"
 polling==0.3.2
 ansible-specdoc>=0.0.20

@@ -79,11 +79,11 @@ Alternatively, you can pass your Linode API v4 token into the `api_token` option
 The `linode.cloud.metadata_*_info` modules are different: they query the Linode
 Metadata service from inside a managed Linode and do not require a Linode API
 token. Run them on the Linode whose metadata you need; delegating the task to
-the controller queries the controller's environment instead. They require a
-`linode-metadata` client with expanded instance and network fields and
-maintenance-event support on the managed host; version 0.4.0 does not provide
-all of these features. The current development version of that client requires
-Python 3.11 or later. User data can contain sensitive values, so use Ansible's
+the controller queries the controller's environment instead. They require
+Python 3.11 or later and `linode-metadata` 0.5.0 or later on the managed host.
+The collection's requirements install the client only on Python 3.11 or later;
+install the dependencies in the Python environment Ansible uses on each
+managed host. User data can contain sensitive values, so use Ansible's
 `no_log: true` when appropriate.
 
 The `LINODE_UA_PREFIX` environment variable or the `ua_prefix` module option can be used to specify a custom User-Agent prefix.

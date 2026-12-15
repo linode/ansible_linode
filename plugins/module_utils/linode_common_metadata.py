@@ -40,7 +40,7 @@ METADATA_DOCS_URL = (
 )
 METADATA_REQUIREMENTS = [
     "python >= 3.11",
-    "linode-metadata with expanded instance, network and maintenance support",
+    "linode-metadata >= 0.5.0",
 ]
 COLLECTION_USER_AGENT = (
     "ansible_linode (https://github.com/linode/ansible_linode)"
@@ -179,7 +179,11 @@ class MetadataInfoModule:
             raise MetadataModuleError(
                 missing_required_lib(
                     "linode-metadata",
-                    reason="required to query the Linode Metadata service",
+                    reason=(
+                        "to query the Linode Metadata service; these modules "
+                        "require Python 3.11 or later and linode-metadata "
+                        "0.5.0 or later"
+                    ),
                 )
             )
 

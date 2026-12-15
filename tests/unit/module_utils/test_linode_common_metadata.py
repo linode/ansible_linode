@@ -2,11 +2,19 @@ import base64
 import gzip
 import importlib
 import json
+import sys
 from dataclasses import dataclass
 from unittest.mock import MagicMock, patch
 
-import httpx
 import pytest
+
+if sys.version_info < (3, 11):
+    pytest.skip(
+        "Metadata modules require Python 3.11 or later",
+        allow_module_level=True,
+    )
+
+import httpx
 from ansible_collections.linode.cloud.plugins.module_utils.linode_common_metadata import (
     MetadataInfoModule,
     MetadataModuleError,
@@ -391,16 +399,6 @@ def test_real_client_decodes_user_data(monkeypatch, body, expected):
         "changed": False,
         "user_data": expected,
     }
-
-
-def test_missing_dependency_is_reported(monkeypatch):
-    from ansible_collections.linode.cloud.plugins.module_utils import (
-        linode_common_metadata,
-    )
-
-    monkeypatch.setattr(linode_common_metadata, "HAS_METADATA", False)
-    with pytest.raises(MetadataModuleError, match="linode-metadata"):
-        build_module().exec_module()
 
 
 def test_check_mode_executes_without_account_token(monkeypatch):

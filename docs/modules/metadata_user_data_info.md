@@ -9,6 +9,7 @@ Get decoded Metadata service user data for the current Linode. Use no_log on tas
 
 ## Minimum Required Fields
 No Linode account API token is required. Run the module on the Linode whose metadata you need to retrieve.
+The managed host requires Python 3.11 or later and `linode-metadata` 0.5.0 or later.
 
 ## Examples
 
