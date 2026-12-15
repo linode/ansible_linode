@@ -25,6 +25,7 @@ Name | Description |
 [linode.cloud.api_request](./docs/modules/api_request.md)|Make an arbitrary Linode API request.|
 [linode.cloud.database_mysql_v2](./docs/modules/database_mysql_v2.md)|Create, read, and update a Linode MySQL database.|
 [linode.cloud.database_postgresql_v2](./docs/modules/database_postgresql_v2.md)|Create, read, and update a Linode PostgreSQL database.|
+[linode.cloud.database_valkey_v2](./docs/modules/database_valkey_v2.md)|Create, read, and update a Linode Valkey database.|
 [linode.cloud.domain](./docs/modules/domain.md)|Manage Linode Domains.|
 [linode.cloud.domain_record](./docs/modules/domain_record.md)|Manage Linode Domain Records.|
 [linode.cloud.firewall](./docs/modules/firewall.md)|Manage Linode Firewalls.|
@@ -48,6 +49,7 @@ Name | Description |
 [linode.cloud.monitor_logs_stream](./docs/modules/monitor_logs_stream.md)|Create, update, and delete Monitor Logs Streams.|
 [linode.cloud.monitor_logs_stream_history](./docs/modules/monitor_logs_stream_history.md)|List and filter on Logs Stream History.|
 [linode.cloud.monitor_services_alert_definition](./docs/modules/monitor_services_alert_definition.md)|Manage an alert definition for a specific service type. Akamai refers to these as user alerts. You need read_only access to the scope for the selected serviceType. |
+[linode.cloud.natgateway](./docs/modules/natgateway.md)|Manage a NAT Gateway.|
 [linode.cloud.nodebalancer](./docs/modules/nodebalancer.md)|Manage a Linode NodeBalancer.|
 [linode.cloud.nodebalancer_node](./docs/modules/nodebalancer_node.md)|Manage Linode NodeBalancer Nodes.|
 [linode.cloud.nodebalancer_stats](./docs/modules/nodebalancer_stats.md)|Get info about a Linode Node Balancer Stats.|
@@ -57,6 +59,7 @@ Name | Description |
 [linode.cloud.reserved_ip](./docs/modules/reserved_ip.md)|Manage a Linode Reserved IPv4 Address.|
 [linode.cloud.ssh_key](./docs/modules/ssh_key.md)|Manage a Linode SSH key.|
 [linode.cloud.stackscript](./docs/modules/stackscript.md)|Manage a Linode StackScript.|
+[linode.cloud.tfa_optional_users](./docs/modules/tfa_optional_users.md)|Manage the list of account users exempt from multi-factor authentication (MFA) enforcement.|
 [linode.cloud.token](./docs/modules/token.md)|Manage a Linode Token.|
 [linode.cloud.user](./docs/modules/user.md)|Manage a Linode User.|
 [linode.cloud.volume](./docs/modules/volume.md)|Manage a Linode Volume.|
@@ -77,6 +80,7 @@ Name | Description |
 [linode.cloud.database_config_info](./docs/modules/database_config_info.md)|Get info about a Linode Configuration.|
 [linode.cloud.database_mysql_info](./docs/modules/database_mysql_info.md)|Get info about a Linode MySQL Managed Database.|
 [linode.cloud.database_postgresql_info](./docs/modules/database_postgresql_info.md)|Get info about a Linode PostgreSQL Managed Database.|
+[linode.cloud.database_valkey_info](./docs/modules/database_valkey_info.md)|Get info about a Linode Valkey Managed Database.|
 [linode.cloud.domain_info](./docs/modules/domain_info.md)|Get info about a Linode Domain.|
 [linode.cloud.domain_record_info](./docs/modules/domain_record_info.md)|Get info about a Linode Domain Records.|
 [linode.cloud.firewall_info](./docs/modules/firewall_info.md)|Get info about a Linode Firewall.|
@@ -101,6 +105,9 @@ Name | Description |
 [linode.cloud.monitor_logs_destination_info](./docs/modules/monitor_logs_destination_info.md)|Get info about a Linode Logs Destination.|
 [linode.cloud.monitor_logs_stream_info](./docs/modules/monitor_logs_stream_info.md)|Get info about a Linode Monitor Logs Stream.|
 [linode.cloud.monitor_services_alert_definition_info](./docs/modules/monitor_services_alert_definition_info.md)|Get info about a Linode Alert Definition.|
+[linode.cloud.natgateway_address_info](./docs/modules/natgateway_address_info.md)|Get info about a Linode NAT Gateway Address.|
+[linode.cloud.natgateway_info](./docs/modules/natgateway_info.md)|Get info about a Linode NAT Gateway.|
+[linode.cloud.natgateway_settings_info](./docs/modules/natgateway_settings_info.md)|Get info about a Linode NAT Gateway Settings.|
 [linode.cloud.nodebalancer_info](./docs/modules/nodebalancer_info.md)|Get info about a Linode Node Balancer.|
 [linode.cloud.object_cluster_info](./docs/modules/object_cluster_info.md)|**NOTE: This module has been deprecated because it relies on deprecated API endpoints. Going forward, `region` will be the preferred way to designate where Object Storage resources should be created.**|
 [linode.cloud.object_storage_global_quota_info](./docs/modules/object_storage_global_quota_info.md)|Get info about a Linode Object Storage Global Quota.|
@@ -155,6 +162,11 @@ Name | Description |
 [linode.cloud.monitor_logs_stream_list](./docs/modules/monitor_logs_stream_list.md)|List and filter on Monitor Logs Streams.|
 [linode.cloud.monitor_services_alert_definition_by_service_type_list](./docs/modules/monitor_services_alert_definition_by_service_type_list.md)|The return alert definitions by service type. **Note: filters and order are currently NOT supported by this endpoint.|
 [linode.cloud.monitor_services_alert_definition_list](./docs/modules/monitor_services_alert_definition_list.md)|List and filter on Alert Definitions.|
+[linode.cloud.natgateway_address_interface_list](./docs/modules/natgateway_address_interface_list.md)|List and filter on NAT Gateway Interfaces.|
+[linode.cloud.natgateway_address_list](./docs/modules/natgateway_address_list.md)|List and filter on NAT Gateway Addresses.|
+[linode.cloud.natgateway_interface_list](./docs/modules/natgateway_interface_list.md)|List and filter on NAT Gateway Interfaces.|
+[linode.cloud.natgateway_list](./docs/modules/natgateway_list.md)|List and filter on NAT Gateways.|
+[linode.cloud.natgateway_type_list](./docs/modules/natgateway_type_list.md)|List and filter on NAT Gateway Types.|
 [linode.cloud.network_transfer_prices_list](./docs/modules/network_transfer_prices_list.md)|List and filter on Network Transfer Prices.|
 [linode.cloud.nodebalancer_list](./docs/modules/nodebalancer_list.md)|List and filter on Node Balancers.|
 [linode.cloud.nodebalancer_type_list](./docs/modules/nodebalancer_type_list.md)|List and filter on Node Balancer Types.|
@@ -168,6 +180,7 @@ Name | Description |
 [linode.cloud.reserved_ip_list](./docs/modules/reserved_ip_list.md)|List and filter on Reserved IPs.|
 [linode.cloud.ssh_key_list](./docs/modules/ssh_key_list.md)|List and filter on SSH Keys.|
 [linode.cloud.stackscript_list](./docs/modules/stackscript_list.md)|List and filter on StackScripts.|
+[linode.cloud.tfa_optional_user_list](./docs/modules/tfa_optional_user_list.md)|List users exempt from multi-factor authentication (MFA) enforcement, regardless of the current account-wide enforcement policy.|
 [linode.cloud.token_list](./docs/modules/token_list.md)|List and filter on Tokens.|
 [linode.cloud.type_list](./docs/modules/type_list.md)|List and filter on Types.|
 [linode.cloud.user_list](./docs/modules/user_list.md)|List and filter on Users.|
