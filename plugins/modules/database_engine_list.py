@@ -116,7 +116,7 @@ class Module(LinodeModuleBase):
 
         self.results["database_engines"] = get_all_paginated(
             self.client,
-            "/databases/engines/",
+            "/databases/engines",
             filter_dict,
             num_results=self.module.params["count"],
         )
