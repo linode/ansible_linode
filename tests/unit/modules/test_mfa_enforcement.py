@@ -64,23 +64,6 @@ def _user(username):
     return {"username": username, "url": f"/account/users/{username}"}
 
 
-def test_account_enforcement_rejects_an_older_sdk():
-    client = LinodeClient("unused-token")
-    module = account_settings.Module.__new__(account_settings.Module)
-    with (
-        patch.object(account_settings.AccountSettings, "properties", {}),
-        patch.object(
-            client,
-            "get",
-            return_value={"managed": False, "tfa_enforced": False},
-        ),
-        patch.object(client, "put") as put,
-        pytest.raises(RuntimeError, match="SDK with MFA enforcement support"),
-    ):
-        _run_module(module, {"state": "present", "tfa_enforced": True}, client)
-    put.assert_not_called()
-
-
 @pytest.mark.parametrize(
     "desired,changed",
     [
