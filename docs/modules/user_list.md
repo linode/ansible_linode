@@ -19,14 +19,6 @@ List and filter on Users.
   linode.cloud.user_list: {}
 ```
 
-```yaml
-- name: List users required to use MFA
-  linode.cloud.user_list:
-    filters:
-      - name: tfa_enforced
-        values: ["true"]
-```
-
 
 ## Parameters
 
