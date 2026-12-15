@@ -31,11 +31,8 @@ def __resolve_by_engine(
     engine_resolvers = {
         "mysql": client.database.mysql_config_options,
         "postgresql": client.database.postgresql_config_options,
+        "valkey": client.database.valkey_config_options,
     }
-
-    # Valkey is only available in newer linode_api4 releases
-    if hasattr(client.database, "valkey_config_options"):
-        engine_resolvers["valkey"] = client.database.valkey_config_options
 
     engine = params.get("engine").lower()
     if engine not in engine_resolvers:
