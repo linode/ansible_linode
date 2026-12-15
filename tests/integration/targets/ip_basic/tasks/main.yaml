@@ -7,9 +7,6 @@
       linode.cloud.region_list: {}
       register: all_regions
 
-    #- set_fact:
-    #    region: '{{ ( all_regions.regions | selectattr("site_type", "equalto", "core") | list)[0].id }}'
-
     - name: Get regions availability
       linode.cloud.api_request:
         path: "/regions/availability?page_size=500"
