@@ -36,6 +36,7 @@ try:
         PostgreSQLDatabase,
         SSHKey,
         StackScript,
+        ValkeyDatabase,
         VPCSubnet,
     )
     from linode_api4.polling import TimeoutContext
@@ -93,6 +94,7 @@ RESOURCE_NAMES = (
         IPAddress: "IP address",
         VPC: "VPC",
         VPCSubnet: "VPC Subnet",
+        ValkeyDatabase: "Valkey database",
     }
     if HAS_LINODE
     else {}
