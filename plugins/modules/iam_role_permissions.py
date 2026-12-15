@@ -90,7 +90,7 @@ SPECDOC_META = SpecDocMeta(
     return_values={
         "role_permissions": SpecReturnValue(
             description="The user's role permissions.",
-            docs_url="https://techdocs.akamai.com/linode-api/reference/put-user-role-permissions",
+            docs_url="https://techdocs.akamai.com/linode-api/reference/put-iam-users-role-permissions",
             type=FieldType.dict,
             sample=docs.result_role_permissions_samples,
         ),

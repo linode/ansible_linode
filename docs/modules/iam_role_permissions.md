@@ -77,6 +77,6 @@ WARNING! This module makes use of beta endpoints and requires the C(api_version)
           ]
         }
         ```
-    - See the [Linode API response documentation](https://techdocs.akamai.com/linode-api/reference/put-user-role-permissions) for a list of returned fields
+    - See the [Linode API response documentation](https://techdocs.akamai.com/linode-api/reference/put-iam-users-role-permissions) for a list of returned fields
 
 

@@ -40,7 +40,7 @@ module = InfoModule(
         display_name="IAM Role Permissions",
         field_name="role_permissions",
         field_type=FieldType.dict,
-        docs_url="https://techdocs.akamai.com/linode-api/reference/get-user-role-permissions",
+        docs_url="https://techdocs.akamai.com/linode-api/reference/get-iam-users-role-permissions",
         samples=docs_parent.result_role_permissions_samples
         + docs.result_available_samples,
         get=_get_role_permissions,
