@@ -45,6 +45,22 @@ Parameters
 
 
 
+  **api_url (type=str, default=https://api.linode.com/):**
+    \• The Linode API base URL.
+
+
+  **api_version (type=str, default=v4):**
+    \• The Linode API version.
+
+
+  **ua_prefix (type=str):**
+    \• An HTTP User\-Agent prefix to prepend in API requests.
+
+
+  **ca_path (type=str):**
+    \• A path to a custom certificate authority for using alternate APIs.
+
+
   **regions (type=list):**
     \• Populate inventory with instances in this region.
 
@@ -139,6 +155,10 @@ Examples
     # Example with regions, types, groups and access token
     plugin: linode.cloud.instance
     api_token: foobar
+    api_url: https://api.devcloud.linode.com/
+    api_version: v4
+    ua_prefix: my-inventory
+    ca_path: /path/to/ca.pem
     regions:
       - eu-west
     types:
