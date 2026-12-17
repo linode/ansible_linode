@@ -114,9 +114,11 @@ class Module(LinodeModuleBase):
 
         filter_dict = construct_api_filter(self.module.params)
 
+        # TODO: Trailing slash was removed due to a bug in the Linode API.
+        #  Add it back and remove this comment when the bug is fixed.
         self.results["database_engines"] = get_all_paginated(
             self.client,
-            "/databases/engines/",
+            "/databases/engines",
             filter_dict,
             num_results=self.module.params["count"],
         )

@@ -36,6 +36,7 @@ try:
         PostgreSQLDatabase,
         SSHKey,
         StackScript,
+        ValkeyDatabase,
         VPCSubnet,
     )
     from linode_api4.polling import TimeoutContext
@@ -93,6 +94,7 @@ RESOURCE_NAMES = (
         IPAddress: "IP address",
         VPC: "VPC",
         VPCSubnet: "VPC Subnet",
+        ValkeyDatabase: "Valkey database",
     }
     if HAS_LINODE
     else {}
@@ -242,7 +244,7 @@ class LinodeModuleBase:
 
             self._client = LinodeClient(
                 api_token,
-                base_url=f"{api_url}{api_version}",
+                base_url=f"{api_url.rstrip('/')}/{api_version}",
                 user_agent=user_agent,
                 retry_rate_limit_interval=RETRY_INTERVAL_SECONDS,
                 retry_max=MAX_RETRIES,
