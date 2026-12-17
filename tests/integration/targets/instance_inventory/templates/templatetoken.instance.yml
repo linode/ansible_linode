@@ -1,5 +1,9 @@
 plugin: linode.cloud.instance
 api_token: '{{ "{{ \"" + api_token + "\" }}" }}'  # Hacky test for templating
+api_url: '{{ api_url }}'
+api_version: '{{ api_version }}'
+ca_path: '{{ ca_file }}'
+ua_prefix: '{{ ua_prefix }}'
 types:
   - g6-nanode-1
 tags:

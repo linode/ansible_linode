@@ -9,6 +9,9 @@
       linode.cloud.instance:
         label: 'ansible-test-inventory'
         api_token: '{{ api_token }}'
+        api_url: '{{ api_url }}'
+        api_version: '{{ api_version }}'
+        ca_path: '{{ ca_file }}'
         ua_prefix: '{{ ua_prefix }}'
         type: g6-nanode-1
         region: us-ord
