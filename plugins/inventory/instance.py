@@ -39,6 +39,28 @@ DOCUMENTATION = """
             required: true
             env:
                 - name: LINODE_API_TOKEN
+        api_url:
+            description: The Linode API base URL.
+            type: str
+            default: https://api.linode.com/
+            env:
+                - name: LINODE_API_URL
+        api_version:
+            description: The Linode API version.
+            type: str
+            default: v4
+            env:
+                - name: LINODE_API_VERSION
+        ua_prefix:
+            description: An HTTP User-Agent prefix to prepend in API requests.
+            type: str
+            env:
+                - name: LINODE_UA_PREFIX
+        ca_path:
+            description: A path to a custom certificate authority for using alternate APIs.
+            type: str
+            env:
+                - name: LINODE_CA
         regions:
           description: Populate inventory with instances in this region.
           default: []
@@ -60,6 +82,10 @@ plugin: linode.cloud.instance
 # Example with regions, types, groups and access token
 plugin: linode.cloud.instance
 api_token: foobar
+api_url: https://api.devcloud.linode.com/
+api_version: v4
+ua_prefix: my-inventory
+ca_path: /path/to/ca.pem
 regions:
   - eu-west
 types:
@@ -127,7 +153,21 @@ class InventoryModule(BaseInventoryPlugin, Constructable):
                 )
             )
 
-        self.client = LinodeClient(api_token, user_agent=COLLECTION_USER_AGENT)
+        api_url = self.get_option("api_url")
+        api_version = self.get_option("api_version")
+        ua_prefix = self.get_option("ua_prefix")
+        ca_path = self.get_option("ca_path")
+        user_agent = COLLECTION_USER_AGENT
+
+        if ua_prefix is not None:
+            user_agent = f"{ua_prefix}  {user_agent}"
+
+        self.client = LinodeClient(
+            api_token,
+            base_url=f"{api_url.rstrip('/')}/{api_version}",
+            user_agent=user_agent,
+            ca_path=ca_path,
+        )
 
     def _get_instances_inventory(
         self, regions: List[str], types: List[str], tags: List[str]
