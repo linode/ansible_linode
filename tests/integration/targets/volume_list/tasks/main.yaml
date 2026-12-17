@@ -25,6 +25,7 @@
       assert:
         that:
           - no_filter.volumes | length >= 1
+          - no_filter.volumes[0].io_ready is defined
 
     - name: List volumes with filter on region
       linode.cloud.volume_list:

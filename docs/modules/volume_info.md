@@ -43,6 +43,7 @@ Get info about a Linode Volume.
           "filesystem_path": "/dev/disk/by-id/scsi-0Linode_Volume_my-volume",
           "hardware_type": "nvme",
           "id": 12345,
+          "io_ready": true,
           "label": "my-volume",
           "linode_id": 12346,
           "linode_label": "linode123",

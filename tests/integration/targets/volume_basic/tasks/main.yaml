@@ -10,8 +10,15 @@
         type: g6-standard-1
         image: linode/ubuntu22.04
         root_pass: Fn$$oobar123
+        interface_generation: linode
+        linode_interfaces:
+          - firewall_id: '{{ firewall_id }}'
+            public:
+              ipv4:
+                addresses:
+                  - address: auto
+                    primary: true
         state: present
-        firewall_id: '{{ firewall_id }}'
       register: create_inst
 
     - name: Assert instance is created
@@ -33,6 +40,7 @@
         that:
           - create_volume_inst.changed
           - create_volume_inst.volume.size == 30
+          - create_volume_inst.volume.io_ready is defined
           - create_volume_inst.volume.linode_id == create_inst.instance.id
 
     - name: Detach the attached volume
@@ -96,6 +104,7 @@
           - volume_info_label.volume.linode_id == attach_volume.volume.linode_id
           - volume_info_label.volume.size == attach_volume.volume.size
           - volume_info_label.volume.encryption == attach_volume.volume.encryption
+          - volume_info_label.volume.io_ready is defined
 
     - name: Detach the volume
       linode.cloud.volume:
