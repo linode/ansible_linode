@@ -1,2 +1,6 @@
 plugin: linode.cloud.instance
 api_token: '{{ api_token }}'
+api_url: '{{ api_url }}'
+api_version: '{{ api_version }}'
+ca_path: '{{ ca_file }}'
+ua_prefix: '{{ ua_prefix }}'
