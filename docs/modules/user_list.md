@@ -52,6 +52,7 @@ List and filter on Users.
               "laptop"
             ],
             "tfa_enabled": null,
+            "tfa_enforced": true,
             "username": "example_user"
           }
         ]
