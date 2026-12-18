@@ -97,6 +97,11 @@ Name | Description |
 [linode.cloud.lke_cluster_info](./docs/modules/lke_cluster_info.md)|Get info about a Linode LKE cluster.|
 [linode.cloud.lke_version_info](./docs/modules/lke_version_info.md)|Get info about a Linode LKE Version.|
 [linode.cloud.lock_info](./docs/modules/lock_info.md)|Get info about a Linode Lock.|
+[linode.cloud.metadata_instance_info](./docs/modules/metadata_instance_info.md)|Get Metadata service instance data for the current Linode.|
+[linode.cloud.metadata_maintenance_events_info](./docs/modules/metadata_maintenance_events_info.md)|Get Metadata service maintenance events for the current Linode.|
+[linode.cloud.metadata_network_info](./docs/modules/metadata_network_info.md)|Get Metadata service network data for the current Linode.|
+[linode.cloud.metadata_ssh_keys_info](./docs/modules/metadata_ssh_keys_info.md)|Get Metadata service SSH key data for the current Linode.|
+[linode.cloud.metadata_user_data_info](./docs/modules/metadata_user_data_info.md)|Get decoded Metadata service user data for the current Linode. Use no_log on tasks that may expose sensitive values.|
 [linode.cloud.monitor_logs_destination_info](./docs/modules/monitor_logs_destination_info.md)|Get info about a Linode Logs Destination.|
 [linode.cloud.monitor_logs_stream_info](./docs/modules/monitor_logs_stream_info.md)|Get info about a Linode Monitor Logs Stream.|
 [linode.cloud.monitor_services_alert_definition_info](./docs/modules/monitor_services_alert_definition_info.md)|Get info about a Linode Alert Definition.|
@@ -224,6 +229,16 @@ Once the Linode Ansible collection is installed, it can be referenced by its [Fu
 
 In order to use this collection, the `LINODE_API_TOKEN` environment variable must be set to a valid Linode API v4 token. 
 Alternatively, you can pass your Linode API v4 token into the `api_token` option for each Linode module you reference.
+
+The `linode.cloud.metadata_*_info` modules are different: they query the Linode
+Metadata service from inside a managed Linode and do not require a Linode API
+token. Run them on the Linode whose metadata you need; delegating the task to
+the controller queries the controller's environment instead. They require
+Python 3.11 or later and `linode-metadata` 0.5.0 or later on the managed host.
+The collection's requirements install the client only on Python 3.11 or later;
+install the dependencies in the Python environment Ansible uses on each
+managed host. User data can contain sensitive values, so use Ansible's
+`no_log: true` when appropriate.
 
 The `LINODE_UA_PREFIX` environment variable or the `ua_prefix` module option can be used to specify a custom User-Agent prefix.
 
