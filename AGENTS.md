@@ -95,10 +95,10 @@ Run commands from the collection root unless noted otherwise.
 Modules use `ansible-specdoc` metadata and doc fragments rather than only
 traditional inline Ansible documentation blocks. Before changing docs, inspect
 nearby modules and matching files in `plugins/module_utils/doc_fragments/`.
-After changing specs, examples, or return values, run `make gendocs` and review
-the README and generated docs. This replaces [docs/modules](docs/modules) and
-[docs/inventory](docs/inventory); check for local edits first. Never hand-edit
-the generated output.
+After changing specs, examples, or return values, check for local edits first:
+`make gendocs` deletes and regenerates [docs/modules](docs/modules) and
+[docs/inventory](docs/inventory) by default. Run `make gendocs`, then review
+the README and both generated directories. Never hand-edit generated files.
 
 ## Collection Tooling Notes
 
