@@ -15,7 +15,6 @@ jobs:
       # - PRs labeled 'community-contribution' (external contributors without TPT tickets)
       # - PRs labeled 'ignore-for-release' (release PRs that don't need a ticket prefix)
       - name: Validate PR Title
-        if: github.event_name == 'pull_request'
         uses: amannn/action-semantic-pull-request@v6
         with:
           types: |
