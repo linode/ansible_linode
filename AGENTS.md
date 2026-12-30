@@ -10,6 +10,10 @@ and local workflows. `galaxy.yml` is generated during `make build`; do not edit
 it directly. Keep changes small and aligned with the existing collection
 layout.
 
+For clones and Git worktrees, preserve the `ansible_collections/linode/cloud`
+path suffix required by `ansible-test` and collection imports. See
+[Local Development Setup](CONTRIBUTING.md#local-development-setup).
+
 Edit tracked sources at this root. The gitignored `collections/` directory is
 local install/test state, not an implementation or test target.
 

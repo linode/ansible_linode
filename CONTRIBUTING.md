@@ -24,6 +24,24 @@ Detailed bug reports and requests are easier for us to work with. Please include
 * Anything unusual about your environment or deployment
 * Screenshots and code samples where illustrative and helpful
 
+## Local Development Setup
+
+To run tests or generate documentation, clone the repository or create a Git
+worktree at a path ending in `ansible_collections/linode/cloud`. This layout
+allows `ansible-test` to identify the collection and Python to resolve its imports.
+
+Use your fork's URL if you plan to submit a pull request.
+
+```shell
+git clone https://github.com/linode/ansible_linode.git ansible_collections/linode/cloud
+cd ansible_collections/linode/cloud
+
+python3 -m venv venv
+source venv/bin/activate
+make deps
+make test-unit
+```
+
 ## How to Open a Pull Request
 
 We follow the [fork and pull model](https://opensource.guide/how-to-contribute/#opening-a-pull-request) for open source contributions.
