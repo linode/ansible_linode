@@ -268,7 +268,9 @@ Use-case examples for this collection can be found [here](./examples/README.md).
 
 ## Development
 
-The following section outlines various information relating to the development of this collection.
+Before running tests or generating documentation, follow the
+[local development setup](./CONTRIBUTING.md#local-development-setup)
+to check out the collection under `ansible_collections/linode/cloud`.
 
 ### Generating Documentation
 
