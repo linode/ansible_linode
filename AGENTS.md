@@ -1,5 +1,17 @@
 # Agent Instructions
 
+## Priorities
+
+- **Stay within scope.** Solve only the requested problem. Preserve unrelated
+  behavior, keep tests focused, and remove unnecessary changes. Fix unrelated
+  issues only when they block the requested work. Never edit during read-only
+  reviews or diagnoses.
+- **Favor simplicity and maintainability.** Write readable, well-structured
+  code. Reuse existing functionality and avoid unnecessary abstractions,
+  overengineering, and speculative features.
+- **Suggest follow-ups in chat.** For unrelated, non-blocking issues, propose
+  separate PRs or tickets in chat. Do not implement or open them unless asked.
+
 ## Scope
 
 This repository is the `linode.cloud` Ansible collection. Treat
@@ -19,10 +31,6 @@ local install/test state, not an implementation or test target.
   and generated module lists.
 - Use [CONTRIBUTING.md](CONTRIBUTING.md) for contribution expectations and
   security reporting guidance.
-- Generated module docs live in [docs/modules](docs/modules) and inventory docs
-  live in [docs/inventory](docs/inventory). When module options, examples, or
-  returns change, update the source specs/doc fragments and run `make gendocs`
-  instead of hand-editing generated docs.
 - Example playbooks are under [examples](examples); end-to-end support scripts
   are under [e2e_scripts](e2e_scripts).
 
@@ -50,15 +58,21 @@ Run commands from the collection root unless noted otherwise.
 - `make test-unit`: run `ansible-test units --target-python default`.
 - `PYTHONPATH=$(cd ../../.. && pwd) pytest <test-path>`: run a focused unit test
   directly while preserving collection imports.
-- `make integration-test TEST_SUITE=<target>`: run integration tests through
-  the Makefile wrapper. Requires `LINODE_API_TOKEN` or `LINODE_TOKEN`; optional
-  test settings include `LINODE_API_URL`, `LINODE_API_VERSION`, and `LINODE_CA`.
-  The wrapper also updates submodules and creates then deletes an E2E firewall.
-- `make gendocs`: regenerate docs and README content from specdoc metadata.
-- `make build`: render `galaxy.yml` and build the collection artifact.
+- `make build`: install dependencies, clean artifacts, regenerate docs, render
+  `galaxy.yml`, and build the collection artifact.
 
-Do not print, commit, or store API tokens. The integration config generated at
-`tests/integration/integration_config.yml` is local test state.
+## Live Integration Tests
+
+- Only run `make integration-test TEST_SUITE=<target>` with approval for live
+  resources. Even a focused run updates submodules and creates an E2E firewall.
+  Verify cleanup after the run, especially if setup or teardown fails.
+- The [Makefile](Makefile) overwrites `tests/integration/integration_config.yml`
+  with credentials (`LINODE_TOKEN` takes precedence over `LINODE_API_TOKEN`).
+  If the file exists, stop unless authorized to securely preserve and restore
+  it. Never print or commit it. After the run, even on failure, restore the
+  original or remove only the file your run created.
+- Confirm the intended `LINODE_API_URL`, `LINODE_API_VERSION`, and `LINODE_CA`
+  before testing.
 
 ## Code Conventions
 
@@ -81,8 +95,10 @@ Do not print, commit, or store API tokens. The integration config generated at
 Modules use `ansible-specdoc` metadata and doc fragments rather than only
 traditional inline Ansible documentation blocks. Before changing docs, inspect
 nearby modules and matching files in `plugins/module_utils/doc_fragments/`.
-After changing specs, examples, or return values, run `make gendocs` and review
-the generated markdown and README diff.
+After changing specs, examples, or return values, check for local edits first:
+`make gendocs` deletes and regenerates [docs/modules](docs/modules) and
+[docs/inventory](docs/inventory) by default. Run `make gendocs`, then review
+the README and both generated directories. Never hand-edit generated files.
 
 ## Collection Tooling Notes
 
